@@ -1,0 +1,629 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Dashboard | HelpDesk Pro</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+
+        .sidebar {
+            width: 255px;
+            background: #111827;
+            color: white;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            margin-bottom: 45px;
+            padding-left: 10px;
+        }
+
+        .logo span {
+            color: #38bdf8;
+        }
+
+        .sidebar-label {
+            color: #94a3b8;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin: 15px 10px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #cbd5e1;
+            padding: 13px 15px;
+            margin-bottom: 8px;
+            border-radius: 9px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #2563eb;
+            color: white;
+            transform: translateX(3px);
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .sidebar .logout-link {
+            display: block;
+            width: 100%;
+            text-align: left;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            color: #fca5a5;
+            background: rgba(220, 38, 38, 0.12);
+            padding: 13px 15px;
+            margin-bottom: 8px;
+            border-radius: 9px;
+            transition: 0.3s;
+        }
+
+        .sidebar .logout-link:hover {
+            background: #dc2626;
+            color: white;
+        }
+
+        .logout-form {
+            margin: 0;
+        }
+
+        /* Main Content */
+
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            padding: 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .topbar h2 {
+            font-size: 25px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .topbar p {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .user-badge {
+            background: white;
+            padding: 11px 17px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .user-badge span {
+            color: #2563eb;
+        }
+
+        /* Welcome Banner */
+
+        .welcome-section {
+            background: linear-gradient(120deg, #1e40af, #2563eb, #6366f1);
+            color: white;
+            padding: 35px;
+            border-radius: 18px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.18);
+        }
+
+        .welcome-section::after {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            right: -50px;
+            top: -90px;
+        }
+
+        .welcome-section h1 {
+            font-size: 27px;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-section p {
+            color: #dbeafe;
+            line-height: 1.7;
+            font-size: 14px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Flash Messages */
+
+        .flash-message {
+            background: #dcfce7;
+            color: #166534;
+            padding: 14px 18px;
+            margin-bottom: 22px;
+            border-radius: 10px;
+            border: 1px solid #bbf7d0;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Statistics */
+
+        .section-heading {
+            font-size: 19px;
+            font-weight: 800;
+            margin-bottom: 18px;
+            color: #0f172a;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 23px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            border: 1px solid #e2e8f0;
+            transition: 0.3s;
+            border-top: 4px solid #2563eb;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+        }
+
+        .stat-card h3 {
+            font-size: 13px;
+            color: #64748b;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .stat-number {
+            font-size: 34px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .stat-card.total {
+            border-top-color: #2563eb;
+        }
+
+        .stat-card.open {
+            border-top-color: #ef4444;
+        }
+
+        .stat-card.progress {
+            border-top-color: #f59e0b;
+        }
+
+        .stat-card.resolved {
+            border-top-color: #10b981;
+        }
+
+        .stat-card.total .stat-number {
+            color: #2563eb;
+        }
+
+        .stat-card.open .stat-number {
+            color: #ef4444;
+        }
+
+        .stat-card.progress .stat-number {
+            color: #d97706;
+        }
+
+        .stat-card.resolved .stat-number {
+            color: #059669;
+        }
+
+        /* Action Cards */
+
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .dashboard-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            transition: 0.3s;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.09);
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 12px;
+            font-size: 23px;
+            margin-bottom: 18px;
+        }
+
+        .icon-blue {
+            background: #dbeafe;
+        }
+
+        .icon-purple {
+            background: #ede9fe;
+        }
+
+        .icon-green {
+            background: #d1fae5;
+        }
+
+        .dashboard-card h3 {
+            font-size: 17px;
+            margin-bottom: 10px;
+            color: #0f172a;
+        }
+
+        .dashboard-card p {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.7;
+            min-height: 45px;
+        }
+
+        .card-link {
+            display: inline-block;
+            margin-top: 18px;
+            color: #2563eb;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .card-link:hover {
+            color: #1d4ed8;
+        }
+
+        /* Footer */
+
+        footer {
+            text-align: center;
+            padding: 25px 10px 5px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 1000px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .dashboard-cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 700px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 18px;
+            }
+
+            .logo {
+                margin-bottom: 15px;
+            }
+
+            .sidebar-label {
+                display: none;
+            }
+
+            .sidebar nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+
+            .sidebar nav a {
+                margin: 0;
+                padding: 10px;
+                font-size: 12px;
+            }
+
+            .sidebar-bottom {
+                margin-top: 12px;
+            }
+
+            .sidebar .logout-link {
+                display: inline-block;
+                width: auto;
+            }
+
+            .main-content {
+                padding: 20px 15px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .welcome-section {
+                padding: 25px;
+            }
+
+            .welcome-section h1 {
+                font-size: 22px;
+            }
+
+            .dashboard-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            HelpDesk<span>Pro</span>
+        </div>
+
+        <div class="sidebar-label">MAIN MENU</div>
+
+        <nav>
+            <a href="{{ url_for('dashboard') }}" class="active">
+                🏠 Dashboard
+            </a>
+
+            <a href="{{ url_for('create_ticket') }}">
+                🎫 Create Ticket
+            </a>
+
+            <a href="{{ url_for('my_tickets') }}">
+                📋 My Tickets
+            </a>
+
+            <a href="{{ url_for('profile') }}">
+                👤 My Profile
+            </a>
+
+            <a href="{{ url_for('home') }}">
+                🌐 Home
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <form method="POST" action="{{ url_for('logout') }}" class="logout-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="logout-link">
+                    ↪ Logout
+                </button>
+            </form>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div>
+                <h2>Employee Dashboard</h2>
+                <p>Overview of your IT support activity</p>
+            </div>
+
+            <div class="user-badge">
+                👤 <span>{{ user.username }}</span>
+            </div>
+
+        </header>
+
+        <!-- Flash Notifications -->
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="flash-message">
+                        ✓ {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Welcome Banner -->
+        <section class="welcome-section">
+
+            <h1>Welcome back, {{ user.username }}! 👋</h1>
+
+            <p>
+                Welcome to HelpDesk Pro. Create support requests,
+                track your existing tickets and stay updated on
+                your IT issues.
+            </p>
+
+        </section>
+
+        <!-- Statistics -->
+        <h2 class="section-heading">Ticket Overview</h2>
+
+        <section class="stats-grid">
+
+            <div class="stat-card total">
+                <h3>📊 Total Tickets</h3>
+                <p class="stat-number">{{ total_tickets }}</p>
+            </div>
+
+            <div class="stat-card open">
+                <h3>🔴 Open Tickets</h3>
+                <p class="stat-number">{{ open_tickets }}</p>
+            </div>
+
+            <div class="stat-card progress">
+                <h3>🟡 In Progress</h3>
+                <p class="stat-number">{{ in_progress_tickets }}</p>
+            </div>
+
+            <div class="stat-card resolved">
+                <h3>🟢 Resolved Tickets</h3>
+                <p class="stat-number">{{ resolved_tickets }}</p>
+            </div>
+
+        </section>
+
+        <!-- Quick Actions -->
+        <h2 class="section-heading">Quick Actions</h2>
+
+        <section class="dashboard-cards">
+
+            <div class="dashboard-card">
+
+                <div class="card-icon icon-blue">🎫</div>
+
+                <h3>Create New Ticket</h3>
+
+                <p>
+                    Facing a technical problem?
+                    Submit a new IT support request.
+                </p>
+
+                <a href="{{ url_for('create_ticket') }}"
+                   class="card-link">
+                    Create Ticket →
+                </a>
+
+            </div>
+
+            <div class="dashboard-card">
+
+                <div class="card-icon icon-purple">📋</div>
+
+                <h3>My Support Tickets</h3>
+
+                <p>
+                    Check your submitted tickets and
+                    follow their latest progress.
+                </p>
+
+                <a href="{{ url_for('my_tickets') }}"
+                   class="card-link">
+                    View My Tickets →
+                </a>
+
+            </div>
+
+            <div class="dashboard-card">
+
+                <div class="card-icon icon-green">👤</div>
+
+                <h3>My Profile</h3>
+
+                <p>
+                    View your account details and
+                    employee information.
+                </p>
+
+                <a href="{{ url_for('profile') }}"
+                   class="card-link">
+                    View Profile →
+                </a>
+
+            </div>
+
+        </section>
+
+        <footer>
+            © 2026 HelpDesk Pro. All Rights Reserved.
+            <br>
+            IT Support & Ticket Management System
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

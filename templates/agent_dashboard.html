@@ -1,0 +1,829 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Agent Dashboard | HelpDesk Pro</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        a { text-decoration: none; }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 255px;
+            background: #111827;
+            color: white;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            margin-bottom: 45px;
+            padding-left: 10px;
+        }
+
+        .logo span { color: #38bdf8; }
+
+        .sidebar-label {
+            color: #94a3b8;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin: 15px 10px;
+        }
+
+        .sidebar nav a {
+            display: block;
+            color: #cbd5e1;
+            padding: 13px 15px;
+            margin-bottom: 8px;
+            border-radius: 9px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .sidebar nav a:hover,
+        .sidebar nav a.active {
+            background: #2563eb;
+            color: white;
+            transform: translateX(3px);
+        }
+
+        .sidebar-bottom { margin-top: auto; }
+
+        .logout-form {
+            margin: 0;
+        }
+
+        .sidebar-bottom .logout-button {
+            display: block;
+            width: 100%;
+            text-align: left;
+            color: #fca5a5;
+            background: rgba(220, 38, 38, 0.12);
+            padding: 13px 15px;
+            border: none;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .sidebar-bottom .logout-button:hover {
+            background: #dc2626;
+            color: white;
+        }
+
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            padding: 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .topbar h2 {
+            font-size: 25px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .topbar p {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .user-badge {
+            background: white;
+            padding: 11px 17px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .user-badge span { color: #2563eb; }
+
+        .flash-message {
+            background: #dcfce7;
+            color: #166534;
+            padding: 14px 18px;
+            margin-bottom: 22px;
+            border-radius: 10px;
+            border: 1px solid #bbf7d0;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .welcome-section {
+            background: linear-gradient(120deg, #1e40af, #2563eb, #6366f1);
+            color: white;
+            padding: 35px;
+            border-radius: 18px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.18);
+        }
+
+        .welcome-section::after {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            right: -50px;
+            top: -90px;
+        }
+
+        .welcome-section h1 {
+            font-size: 27px;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-section p {
+            color: #dbeafe;
+            line-height: 1.7;
+            font-size: 14px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-heading {
+            font-size: 19px;
+            font-weight: 800;
+            margin-bottom: 18px;
+            color: #0f172a;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 23px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            border: 1px solid #e2e8f0;
+            border-top: 4px solid #2563eb;
+            transition: 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+        }
+
+        .stat-card h3 {
+            font-size: 13px;
+            color: #64748b;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .stat-number {
+            font-size: 34px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .stat-card.total { border-top-color: #2563eb; }
+        .stat-card.open { border-top-color: #ef4444; }
+        .stat-card.progress { border-top-color: #f59e0b; }
+        .stat-card.resolved { border-top-color: #10b981; }
+
+        .stat-card.total .stat-number { color: #2563eb; }
+        .stat-card.open .stat-number { color: #ef4444; }
+        .stat-card.progress .stat-number { color: #d97706; }
+        .stat-card.resolved .stat-number { color: #059669; }
+
+        .tickets-section {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+
+        .tickets-header { margin-bottom: 20px; }
+
+        .tickets-header h2 {
+            font-size: 19px;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .tickets-header p {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1100px;
+        }
+
+        th {
+            background: #f1f5f9;
+            color: #475569;
+            font-size: 12px;
+            font-weight: 700;
+            text-align: left;
+            padding: 16px 13px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 16px 13px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 13px;
+            color: #475569;
+            vertical-align: middle;
+        }
+
+        tbody tr { transition: 0.2s; }
+        tbody tr:hover { background: #f8fafc; }
+
+        .ticket-id {
+            color: #2563eb;
+            font-weight: 700;
+        }
+
+        .ticket-title {
+            color: #0f172a;
+            font-weight: 600;
+        }
+
+        .assigned-agent {
+            color: #059669;
+            font-weight: 600;
+        }
+
+        .not-assigned {
+            color: #94a3b8;
+            font-style: italic;
+        }
+
+        .status-badge,
+        .priority-badge {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .status-open {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .status-progress {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-resolved {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-closed {
+            background: #e2e8f0;
+            color: #475569;
+        }
+
+        .priority-high,
+        .priority-critical {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .priority-medium {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .priority-low {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .action-button {
+            display: inline-block;
+            padding: 9px 12px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            margin: 3px 0;
+            font-size: 11px;
+            font-weight: 700;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+
+        .details-button {
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+
+        .details-button:hover { background: #c7d2fe; }
+
+        .assign-button {
+            background: #2563eb;
+            color: white;
+        }
+
+        .assign-button:hover { background: #1d4ed8; }
+
+        .update-button {
+            background: #059669;
+            color: white;
+        }
+
+        .update-button:hover { background: #047857; }
+
+        .assigned-label {
+            display: inline-block;
+            color: #047857;
+            background: #d1fae5;
+            padding: 7px 10px;
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: 700;
+            margin: 3px 0;
+        }
+
+        .action-form { margin: 7px 0; }
+
+        select {
+            width: 100%;
+            padding: 9px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            background: white;
+            color: #334155;
+            font-size: 12px;
+            margin: 3px 0;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 45px 20px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .empty-state .empty-icon {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px 10px 5px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        @media (max-width: 1100px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 700px) {
+            .layout { flex-direction: column; }
+
+            .sidebar {
+                width: 100%;
+                padding: 18px;
+            }
+
+            .logo { margin-bottom: 15px; }
+
+            .sidebar-label { display: none; }
+
+            .sidebar nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+
+            .sidebar nav a {
+                margin: 0;
+                padding: 10px;
+                font-size: 12px;
+            }
+
+            .sidebar-bottom { margin-top: 12px; }
+
+            .sidebar-bottom .logout-button {
+                display: inline-block;
+                width: auto;
+            }
+
+            .main-content { padding: 20px 15px; }
+
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .welcome-section { padding: 25px; }
+
+            .welcome-section h1 { font-size: 22px; }
+
+            .tickets-section { padding: 17px; }
+        }
+
+        @media (max-width: 400px) {
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            HelpDesk<span>Pro</span>
+        </div>
+
+        <div class="sidebar-label">AGENT MENU</div>
+
+        <nav>
+
+            <a href="{{ url_for('agent_dashboard') }}" class="active">
+                🏠 Dashboard
+            </a>
+
+            <a href="{{ url_for('profile') }}">
+                👤 My Profile
+            </a>
+
+            <a href="{{ url_for('home') }}">
+                🌐 Home
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <form method="POST" action="{{ url_for('logout') }}" class="logout-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="logout-button">
+                    ↪ Logout
+                </button>
+            </form>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h2>Support Agent Dashboard</h2>
+                <p>Monitor and manage employee IT support requests</p>
+            </div>
+
+            <div class="user-badge">
+                🛠️ <span>{{ user.username }}</span>
+            </div>
+
+        </header>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="flash-message">
+                        ✓ {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <section class="welcome-section">
+
+            <h1>Welcome back, {{ user.username }}! 👋</h1>
+
+            <p>
+                You are logged in as a Support Agent.
+                Review employee issues, assign tickets and
+                keep support requests moving towards resolution.
+            </p>
+
+        </section>
+
+        <h2 class="section-heading">Ticket Overview</h2>
+
+        <section class="stats-grid">
+
+            <div class="stat-card total">
+                <h3>📊 Total Tickets</h3>
+                <p class="stat-number">{{ total_tickets }}</p>
+            </div>
+
+            <div class="stat-card open">
+                <h3>🔴 Open Tickets</h3>
+                <p class="stat-number">{{ open_tickets }}</p>
+            </div>
+
+            <div class="stat-card progress">
+                <h3>🟡 In Progress</h3>
+                <p class="stat-number">{{ in_progress_tickets }}</p>
+            </div>
+
+            <div class="stat-card resolved">
+                <h3>🟢 Resolved Tickets</h3>
+                <p class="stat-number">{{ resolved_tickets }}</p>
+            </div>
+
+        </section>
+
+        <section class="tickets-section">
+
+            <div class="tickets-header">
+
+                <h2>🎫 All Support Tickets</h2>
+
+                <p>
+                    Review, assign and manage employee support requests.
+                    Use the actions to update ticket ownership and status.
+                </p>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Ticket ID</th>
+                            <th>Title</th>
+                            <th>Employee</th>
+                            <th>Category</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Assigned Agent</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for ticket in tickets %}
+
+                        <tr>
+
+                            <td class="ticket-id">
+                                #{{ ticket.id }}
+                            </td>
+
+                            <td class="ticket-title">
+                                {{ ticket.title }}
+                            </td>
+
+                            <td>
+                                {{ ticket.employee.username }}
+                            </td>
+
+                            <td>
+                                {{ ticket.category }}
+                            </td>
+
+                            <td>
+                                <span class="priority-badge priority-{{ ticket.priority|lower }}">
+                                    {{ ticket.priority }}
+                                </span>
+                            </td>
+
+                            <td>
+
+                                {% if ticket.status == "Open" %}
+
+                                    <span class="status-badge status-open">
+                                        Open
+                                    </span>
+
+                                {% elif ticket.status == "In Progress" %}
+
+                                    <span class="status-badge status-progress">
+                                        In Progress
+                                    </span>
+
+                                {% elif ticket.status == "Resolved" %}
+
+                                    <span class="status-badge status-resolved">
+                                        Resolved
+                                    </span>
+
+                                {% elif ticket.status == "Closed" %}
+
+                                    <span class="status-badge status-closed">
+                                        Closed
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status-badge">
+                                        {{ ticket.status }}
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                {% if ticket.assigned_agent %}
+
+                                    <span class="assigned-agent">
+                                        {{ ticket.assigned_agent.username }}
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="not-assigned">
+                                        Not Assigned
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                <a class="action-button details-button"
+                                   href="{{ url_for('ticket_details', ticket_id=ticket.id) }}">
+                                    View Details
+                                </a>
+
+                                {% if ticket.assigned_agent_id == current_user.id %}
+
+                                    <div>
+                                        <span class="assigned-label">
+                                            ✓ Assigned to You
+                                        </span>
+                                    </div>
+
+                                {% else %}
+
+                                    <form class="action-form"
+                                          method="POST"
+                                          action="{{ url_for('update_ticket', ticket_id=ticket.id) }}">
+
+                                        <input type="hidden"
+                                               name="csrf_token"
+                                               value="{{ csrf_token() }}">
+
+                                        <input type="hidden"
+                                               name="action"
+                                               value="assign">
+
+                                        <button type="submit"
+                                                class="action-button assign-button">
+                                            Assign to Me
+                                        </button>
+
+                                    </form>
+
+                                {% endif %}
+
+                                <form class="action-form"
+                                      method="POST"
+                                      action="{{ url_for('update_ticket', ticket_id=ticket.id) }}">
+
+                                    <input type="hidden"
+                                           name="csrf_token"
+                                           value="{{ csrf_token() }}">
+
+                                    <input type="hidden"
+                                           name="action"
+                                           value="status">
+
+                                    <select name="status">
+
+                                        <option value="Open"
+                                            {% if ticket.status == "Open" %}selected{% endif %}>
+                                            Open
+                                        </option>
+
+                                        <option value="In Progress"
+                                            {% if ticket.status == "In Progress" %}selected{% endif %}>
+                                            In Progress
+                                        </option>
+
+                                        <option value="Resolved"
+                                            {% if ticket.status == "Resolved" %}selected{% endif %}>
+                                            Resolved
+                                        </option>
+
+                                        <option value="Closed"
+                                            {% if ticket.status == "Closed" %}selected{% endif %}>
+                                            Closed
+                                        </option>
+
+                                    </select>
+
+                                    <button type="submit"
+                                            class="action-button update-button">
+                                        Update Status
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="8">
+                                <div class="empty-state">
+                                    <div class="empty-icon">📭</div>
+                                    <strong>No support tickets available.</strong>
+                                    <p>New employee requests will appear here.</p>
+                                </div>
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <footer>
+            © 2026 HelpDesk Pro. All Rights Reserved.
+            <br>
+            IT Support & Ticket Management System
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
+```

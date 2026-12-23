@@ -1,0 +1,808 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HelpDesk Pro | Smart IT Support Management</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f6f8fc;
+            color: #172033;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; }
+
+        /* NAVBAR */
+
+        .navbar {
+            height: 82px;
+            padding: 0 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #ffffff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 25px rgba(15, 23, 42, .05);
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 900;
+            color: #101b38;
+            letter-spacing: -1px;
+        }
+
+        .logo span { color: #3978f6; }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            color: #64748b;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .nav-links a:hover { color: #3978f6; }
+
+        .nav-button {
+            background: #3978f6;
+            color: white;
+            padding: 13px 23px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 6px 15px rgba(57, 120, 246, .2);
+            transition: .3s;
+        }
+
+        .nav-button:hover {
+            background: #245edb;
+            transform: translateY(-2px);
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 650px;
+            padding: 100px 9%;
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            align-items: center;
+            gap: 65px;
+            color: white;
+            background:
+                radial-gradient(circle at 80% 15%, rgba(69, 119, 255, .3), transparent 30%),
+                radial-gradient(circle at 10% 90%, rgba(111, 64, 255, .22), transparent 30%),
+                linear-gradient(125deg, #0b1530, #142858 55%, #182b5d);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 50%;
+            right: -150px;
+            top: -150px;
+        }
+
+        .tagline {
+            display: inline-block;
+            padding: 10px 17px;
+            background: rgba(72, 130, 255, .16);
+            color: #9bc0ff;
+            border: 1px solid rgba(120, 164, 255, .25);
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            margin-bottom: 28px;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 5vw, 65px);
+            line-height: 1.13;
+            font-weight: 900;
+            letter-spacing: -2.5px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            display: block;
+            background: linear-gradient(90deg, #62a2ff, #b18aff);
+            color: transparent;
+            background-clip: text;
+            -webkit-background-clip: text;
+        }
+
+        .hero-description {
+            color: #bdc9e2;
+            font-size: 15px;
+            line-height: 1.9;
+            max-width: 540px;
+            margin-bottom: 35px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .primary-button, .secondary-button {
+            display: inline-block;
+            padding: 16px 25px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 800;
+            transition: .3s;
+        }
+
+        .primary-button {
+            background: linear-gradient(135deg, #4388ff, #655cf6);
+            color: white;
+            box-shadow: 0 10px 25px rgba(58, 104, 255, .3);
+        }
+
+        .primary-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px rgba(58, 104, 255, .4);
+        }
+
+        .secondary-button {
+            color: white;
+            border: 1px solid rgba(255,255,255,.3);
+            background: rgba(255,255,255,.06);
+        }
+
+        .secondary-button:hover {
+            background: rgba(255,255,255,.14);
+            transform: translateY(-3px);
+        }
+
+        /* HERO DASHBOARD CARD */
+
+        .hero-card {
+            background: rgba(255,255,255,.09);
+            border: 1px solid rgba(255,255,255,.17);
+            border-radius: 22px;
+            padding: 32px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 25px 70px rgba(0,0,0,.2);
+            animation: float 5s ease-in-out infinite;
+        }
+
+        .hero-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .hero-card-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #428cff, #8b5cf6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+        }
+
+        .online-status {
+            color: #75efbd;
+            font-size: 11px;
+            font-weight: 700;
+            background: rgba(34,197,94,.12);
+            padding: 8px 12px;
+            border-radius: 20px;
+        }
+
+        .hero-card h2 {
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+        .hero-card > p {
+            color: #b8c5dd;
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .support-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px;
+            margin-top: 12px;
+            border-radius: 11px;
+            background: rgba(255,255,255,.07);
+            border: 1px solid rgba(255,255,255,.09);
+            color: #edf3ff;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .support-item:hover {
+            background: rgba(255,255,255,.14);
+            transform: translateX(5px);
+        }
+
+        /* LOGIN SECTION */
+
+        .login-section {
+            padding: 100px 8%;
+            text-align: center;
+            background: #ffffff;
+        }
+
+        .section-tag {
+            color: #3978f6;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-size: clamp(28px, 4vw, 39px);
+            font-weight: 900;
+            letter-spacing: -1.3px;
+            color: #14213d;
+            margin-bottom: 15px;
+        }
+
+        .section-description {
+            color: #8490a5;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 48px;
+        }
+
+        .login-container {
+            max-width: 940px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
+            text-align: left;
+        }
+
+        .login-card {
+            padding: 38px;
+            border-radius: 18px;
+            background: #ffffff;
+            border: 1px solid #e5eaf3;
+            box-shadow: 0 12px 40px rgba(28, 48, 85, .055);
+            transition: .35s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 4px;
+            width: 100%;
+            background: linear-gradient(90deg, #3978f6, #62a2ff);
+        }
+
+        .agent-card::before {
+            background: linear-gradient(90deg, #8157ed, #b17afc);
+        }
+
+        .login-card:hover {
+            transform: translateY(-9px);
+            box-shadow: 0 22px 50px rgba(28, 48, 85, .12);
+        }
+
+        .login-icon {
+            width: 65px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            border-radius: 17px;
+            margin-bottom: 25px;
+        }
+
+        .employee-icon {
+            background: #e7f0ff;
+        }
+
+        .agent-icon {
+            background: #f0eaff;
+        }
+
+        .login-card h3 {
+            color: #17233d;
+            font-size: 21px;
+            margin-bottom: 13px;
+        }
+
+        .login-card p {
+            color: #8490a5;
+            font-size: 13px;
+            line-height: 1.9;
+            margin-bottom: 28px;
+            min-height: 50px;
+        }
+
+        .login-button {
+            display: block;
+            text-align: center;
+            padding: 15px;
+            color: white;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 800;
+            transition: .3s;
+        }
+
+        .employee-button {
+            background: linear-gradient(135deg, #3978f6, #2860db);
+        }
+
+        .agent-button {
+            background: linear-gradient(135deg, #8056ed, #6540d6);
+        }
+
+        .login-button:hover {
+            filter: brightness(.93);
+            transform: translateY(-2px);
+        }
+
+        .register-text {
+            margin-top: 38px;
+            color: #8490a5;
+            font-size: 13px;
+        }
+
+        .register-text a {
+            color: #3978f6;
+            font-weight: 800;
+        }
+
+        /* SERVICES */
+
+        .services {
+            padding: 100px 8%;
+            text-align: center;
+            background: #f6f8fc;
+        }
+
+        .service-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .service-box {
+            background: white;
+            padding: 38px 28px;
+            border-radius: 17px;
+            border: 1px solid #e8edf5;
+            box-shadow: 0 8px 25px rgba(28,48,85,.035);
+            transition: .3s;
+        }
+
+        .service-box:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 40px rgba(28,48,85,.1);
+        }
+
+        .service-icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 23px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 17px;
+            font-size: 29px;
+        }
+
+        .hardware { background: #e5efff; }
+        .software { background: #eee8ff; }
+        .network { background: #dcf9ed; }
+
+        .service-box h3 {
+            font-size: 17px;
+            margin-bottom: 13px;
+            color: #18233d;
+        }
+
+        .service-box p {
+            color: #8490a5;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        /* ABOUT */
+
+        .about {
+            padding: 90px 8%;
+            text-align: center;
+            color: white;
+            background:
+                radial-gradient(circle at 90% 10%, rgba(100,120,255,.2), transparent 30%),
+                linear-gradient(120deg, #101b3a, #1c3066);
+        }
+
+        .about h2 {
+            font-size: clamp(26px, 4vw, 36px);
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+
+        .about p {
+            max-width: 730px;
+            margin: auto;
+            color: #bac8e4;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 27px 8%;
+            text-align: center;
+            background: #0b142b;
+            color: #8291b0;
+            font-size: 12px;
+        }
+
+        footer span { color: #6fa4ff; }
+
+        /* ANIMATION */
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 80px 7%;
+            }
+
+            .hero-card {
+                max-width: 600px;
+            }
+
+            .service-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+            .navbar {
+                height: auto;
+                min-height: 75px;
+                padding: 18px 5%;
+                flex-wrap: wrap;
+                gap: 17px;
+            }
+
+            .logo { font-size: 23px; }
+
+            .nav-links {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                gap: 20px;
+                flex-wrap: wrap;
+            }
+
+            .nav-button {
+                padding: 11px 15px;
+                font-size: 11px;
+            }
+
+            .hero {
+                padding: 65px 6%;
+                gap: 45px;
+            }
+
+            .hero h1 {
+                font-size: 43px;
+                letter-spacing: -1.8px;
+            }
+
+            .hero-card { padding: 24px; }
+
+            .login-container,
+            .service-container {
+                grid-template-columns: 1fr;
+            }
+
+            .login-section,
+            .services {
+                padding: 70px 6%;
+            }
+
+            .login-card { padding: 30px; }
+
+            .section-description { margin-bottom: 35px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            HelpDesk<span>Pro.</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="#services">Services</a>
+            <a href="#about">About</a>
+            <a href="#login">Login</a>
+        </div>
+
+        <a href="{{ url_for('register') }}" class="nav-button">
+            Get Started →
+        </a>
+
+    </nav>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <p class="tagline">✦ YOUR IT SUPPORT PARTNER</p>
+
+            <h1>
+                Technology Support.
+                <span>Made Simple.</span>
+            </h1>
+
+            <p class="hero-description">
+                Say goodbye to complicated IT support processes.
+                Report technical issues, track ticket progress and
+                connect with your support team through one powerful
+                and centralized platform.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#login" class="primary-button">
+                    Explore HelpDesk →
+                </a>
+
+                <a href="{{ url_for('register') }}" class="secondary-button">
+                    Create Account
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="hero-card">
+
+            <div class="hero-card-top">
+
+                <div class="hero-card-icon">🎧</div>
+
+                <span class="online-status">● SUPPORT PORTAL</span>
+
+            </div>
+
+            <h2>IT Support Center</h2>
+
+            <p>
+                Your central destination for technical assistance
+                and support request management.
+            </p>
+
+            <div class="support-item">
+                <span>🖥️</span>
+                Hardware Support
+            </div>
+
+            <div class="support-item">
+                <span>💻</span>
+                Software Support
+            </div>
+
+            <div class="support-item">
+                <span>🌐</span>
+                Network Support
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- LOGIN SECTION -->
+
+    <section class="login-section" id="login">
+
+        <p class="section-tag">WELCOME TO HELPDESK PRO</p>
+
+        <h2 class="section-title">Choose Your Portal</h2>
+
+        <p class="section-description">
+            Select your account type to access the right support workspace.
+        </p>
+
+        <div class="login-container">
+
+            <div class="login-card">
+
+                <div class="login-icon employee-icon">👨‍💻</div>
+
+                <h3>Employee Portal</h3>
+
+                <p>
+                    Submit technical support tickets, monitor issue
+                    progress and communicate directly with your IT team.
+                </p>
+
+                <a href="{{ url_for('employee_login') }}"
+                   class="login-button employee-button">
+                    Employee Login →
+                </a>
+
+            </div>
+
+            <div class="login-card agent-card">
+
+                <div class="login-icon agent-icon">🧑‍🔧</div>
+
+                <h3>Support Agent Portal</h3>
+
+                <p>
+                    Review employee requests, manage support tickets,
+                    communicate with employees and resolve issues.
+                </p>
+
+                <a href="{{ url_for('agent_login') }}"
+                   class="login-button agent-button">
+                    Agent Login →
+                </a>
+
+            </div>
+
+        </div>
+
+        <p class="register-text">
+            New employee?
+            <a href="{{ url_for('register') }}">Create an account here →</a>
+        </p>
+
+    </section>
+
+    <!-- SERVICES -->
+
+    <section class="services" id="services">
+
+        <p class="section-tag">WHAT WE OFFER</p>
+
+        <h2 class="section-title">Our Support Services</h2>
+
+        <p class="section-description">
+            Get organized assistance for your everyday technical challenges.
+        </p>
+
+        <div class="service-container">
+
+            <div class="service-box">
+
+                <div class="service-icon hardware">🖥️</div>
+
+                <h3>Hardware Support</h3>
+
+                <p>
+                    Assistance with computers, printers, peripherals
+                    and other hardware-related problems.
+                </p>
+
+            </div>
+
+            <div class="service-box">
+
+                <div class="service-icon software">💻</div>
+
+                <h3>Software Support</h3>
+
+                <p>
+                    Resolve application errors, installation issues
+                    and software configuration problems.
+                </p>
+
+            </div>
+
+            <div class="service-box">
+
+                <div class="service-icon network">🌐</div>
+
+                <h3>Network Support</h3>
+
+                <p>
+                    Get help with internet connectivity, network
+                    access and connectivity-related issues.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ABOUT -->
+
+    <section class="about" id="about">
+
+        <h2>One Platform. Better IT Support.</h2>
+
+        <p>
+            HelpDesk Pro connects employees and IT support agents
+            through an organized ticket management system.
+            Create support requests, track issue progress and
+            communicate efficiently from one centralized platform.
+        </p>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p>© 2026 <span>HelpDesk Pro</span>. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

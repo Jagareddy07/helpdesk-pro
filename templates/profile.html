@@ -1,0 +1,544 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | HelpDesk Pro</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: #f4f6fc;
+            color: #1e293b;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 7%;
+            background: #ffffff;
+            box-shadow: 0 3px 15px rgba(15, 23, 42, 0.06);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: #172554;
+        }
+
+        .logo span {
+            color: #6366f1;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #475569;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: #6366f1;
+        }
+
+        .logout-form {
+            margin: 0;
+        }
+
+        .logout-button {
+            border: none;
+            background: none;
+            color: #475569;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .logout-button:hover {
+            color: #6366f1;
+        }
+
+        .profile-container {
+            max-width: 1050px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            color: #172554;
+            font-size: 29px;
+            margin: 0 0 9px;
+            font-weight: 800;
+        }
+
+        .page-heading p {
+            color: #64748b;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .profile-banner {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            padding: 35px;
+            border-radius: 18px;
+            color: white;
+            background: linear-gradient(120deg, #172554, #3730a3, #6366f1);
+            margin-bottom: 25px;
+        }
+
+        .profile-banner::after {
+            content: "";
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.07);
+            right: -65px;
+            top: -100px;
+        }
+
+        .avatar {
+            flex-shrink: 0;
+            width: 90px;
+            height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.17);
+            border: 3px solid rgba(255,255,255,0.4);
+            color: white;
+            font-size: 34px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .profile-banner-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-banner-content h2 {
+            margin: 0 0 9px;
+            font-size: 25px;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-banner-content p {
+            margin: 0 0 13px;
+            color: #dbeafe;
+            font-size: 13px;
+        }
+
+        .role-badge {
+            display: inline-block;
+            padding: 7px 13px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.16);
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .profile-layout {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 22px;
+            align-items: start;
+        }
+
+        .profile-card,
+        .account-card {
+            background: white;
+            border: 1px solid #edf0f7;
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 6px 25px rgba(15, 23, 42, 0.045);
+        }
+
+        .card-heading {
+            margin: 0 0 7px;
+            color: #172554;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .card-subtitle {
+            color: #94a3b8;
+            font-size: 12px;
+            margin: 0 0 23px;
+            line-height: 1.6;
+        }
+
+        .profile-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 19px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .profile-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-icon {
+            flex-shrink: 0;
+            width: 43px;
+            height: 43px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eef2ff;
+            border-radius: 11px;
+            font-size: 19px;
+        }
+
+        .item-content {
+            min-width: 0;
+        }
+
+        .item-content strong {
+            display: block;
+            color: #94a3b8;
+            font-size: 11px;
+            margin-bottom: 7px;
+            font-weight: 600;
+        }
+
+        .item-content span {
+            display: block;
+            color: #334155;
+            font-size: 13px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .account-card {
+            background: linear-gradient(145deg, #172554, #312e81);
+            color: white;
+        }
+
+        .account-card h3 {
+            margin: 0 0 9px;
+            font-size: 17px;
+        }
+
+        .account-card > p {
+            margin: 0 0 22px;
+            color: #c7d2fe;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .account-status {
+            padding: 15px;
+            border-radius: 11px;
+            background: rgba(255,255,255,0.1);
+            margin-bottom: 17px;
+        }
+
+        .status-label {
+            display: block;
+            color: #c7d2fe;
+            font-size: 10px;
+            margin-bottom: 9px;
+        }
+
+        .status-value {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #4ade80;
+        }
+
+        .account-note {
+            padding: 14px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.08);
+            color: #e0e7ff;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 13px 20px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: 0.25s;
+        }
+
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 14px rgba(99, 102, 241, 0.2);
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px 15px;
+            margin-top: 35px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        @media (max-width: 750px) {
+            .profile-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .navbar {
+                padding: 16px 5%;
+            }
+
+            .logo {
+                font-size: 21px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a,
+            .logout-button {
+                font-size: 11px;
+            }
+
+            .profile-container {
+                margin: 30px auto;
+                padding: 0 13px;
+            }
+
+            .page-heading h1 {
+                font-size: 25px;
+            }
+
+            .profile-banner {
+                padding: 23px 19px;
+                gap: 16px;
+            }
+
+            .avatar {
+                width: 65px;
+                height: 65px;
+                font-size: 25px;
+            }
+
+            .profile-banner-content h2 {
+                font-size: 19px;
+            }
+
+            .profile-card,
+            .account-card {
+                padding: 21px;
+            }
+
+            .profile-item {
+                gap: 11px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">HelpDesk<span>Pro</span></div>
+
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+
+            <form method="POST"
+                  action="{{ url_for('logout') }}"
+                  class="logout-form">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <button type="submit" class="logout-button">
+                    Logout
+                </button>
+            </form>
+        </div>
+    </nav>
+
+    <main class="profile-container">
+
+        <div class="page-heading">
+            <h1>My Profile</h1>
+            <p>View your personal information and account details.</p>
+        </div>
+
+        <section class="profile-banner">
+
+            <div class="avatar">
+                {{ current_user.username[0] if current_user.username else 'U' }}
+            </div>
+
+            <div class="profile-banner-content">
+                <h2>{{ current_user.username }}</h2>
+
+                <p>{{ current_user.email }}</p>
+
+                <span class="role-badge">
+                    {{ current_user.role|capitalize }} Account
+                </span>
+            </div>
+
+        </section>
+
+        <div class="profile-layout">
+
+            <section class="profile-card">
+
+                <h3 class="card-heading">Personal Information</h3>
+
+                <p class="card-subtitle">
+                    Your registered account information.
+                </p>
+
+                <div class="profile-item">
+
+                    <div class="item-icon">👤</div>
+
+                    <div class="item-content">
+                        <strong>Username</strong>
+                        <span>{{ current_user.username }}</span>
+                    </div>
+
+                </div>
+
+                <div class="profile-item">
+
+                    <div class="item-icon">✉️</div>
+
+                    <div class="item-content">
+                        <strong>Email Address</strong>
+                        <span>{{ current_user.email }}</span>
+                    </div>
+
+                </div>
+
+                <div class="profile-item">
+
+                    <div class="item-icon">🛡️</div>
+
+                    <div class="item-content">
+                        <strong>Account Role</strong>
+                        <span>{{ current_user.role|capitalize }}</span>
+                    </div>
+
+                </div>
+
+                <div class="profile-item">
+
+                    <div class="item-icon">📅</div>
+
+                    <div class="item-content">
+                        <strong>Account Created</strong>
+                        <span>
+                            {{ current_user.created_at.strftime('%d %B %Y') if current_user.created_at else 'Not available' }}
+                        </span>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <aside class="account-card">
+
+                <h3>Account Overview</h3>
+
+                <p>
+                    Your HelpDesk Pro account information and access details.
+                </p>
+
+                <div class="account-status">
+
+                    <span class="status-label">ACCOUNT STATUS</span>
+
+                    <div class="status-value">
+                        <span class="status-dot"></span>
+                        Active Account
+                    </div>
+
+                </div>
+
+                <div class="account-status">
+
+                    <span class="status-label">ACCOUNT TYPE</span>
+
+                    <div class="status-value">
+                        {{ current_user.role|capitalize }}
+                    </div>
+
+                </div>
+
+                <div class="account-note">
+                    💡 Your profile information is linked to your registered
+                    HelpDesk Pro account.
+                </div>
+
+            </aside>
+
+        </div>
+
+        <a href="{{ url_for('dashboard') }}" class="back-button">
+            ← Back to Dashboard
+        </a>
+
+    </main>
+
+    <footer>
+        © 2026 HelpDesk Pro. All Rights Reserved.
+    </footer>
+
+</body>
+</html>

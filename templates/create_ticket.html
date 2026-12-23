@@ -1,0 +1,515 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Ticket | HelpDesk Pro</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: #f4f6fc;
+            color: #1e293b;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 7%;
+            background: #ffffff;
+            box-shadow: 0 3px 15px rgba(15, 23, 42, 0.06);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: #172554;
+        }
+
+        .logo span { color: #6366f1; }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #475569;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover,
+        .logout-button:hover {
+            color: #6366f1;
+        }
+
+        .logout-form {
+            margin: 0;
+        }
+
+        .logout-button {
+            border: none;
+            background: none;
+            color: #475569;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .page-wrapper {
+            max-width: 1100px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .page-heading { margin-bottom: 25px; }
+
+        .page-heading h1 {
+            margin: 0 0 10px;
+            color: #172554;
+            font-size: 30px;
+            font-weight: 800;
+        }
+
+        .page-heading p {
+            margin: 0;
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .ticket-layout {
+            display: grid;
+            grid-template-columns: 1fr 310px;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .form-card, .info-card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+            border: 1px solid #edf0f7;
+        }
+
+        .form-title {
+            margin: 0 0 8px;
+            color: #172554;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .form-subtitle {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .form-group { margin-bottom: 21px; }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #334155;
+        }
+
+        .required { color: #ef4444; }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #dce2ed;
+            border-radius: 10px;
+            background: #f9fafc;
+            font-family: inherit;
+            font-size: 13px;
+            color: #1e293b;
+            outline: none;
+            transition: 0.25s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #6366f1;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder { color: #a0aabc; }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-hint {
+            display: block;
+            margin-top: 7px;
+            font-size: 11px;
+            color: #94a3b8;
+        }
+
+        .priority-note {
+            padding: 13px 15px;
+            margin-top: 5px;
+            background: #f5f3ff;
+            border: 1px solid #e9e2ff;
+            border-radius: 10px;
+            color: #6d5acb;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .message {
+            padding: 13px 16px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1d4ed8;
+            font-size: 13px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 12px;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s;
+            box-shadow: 0 5px 15px rgba(99, 102, 241, 0.2);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #6366f1;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .back-link:hover { color: #4338ca; }
+
+        .info-card {
+            background: linear-gradient(145deg, #172554, #312e81);
+            color: white;
+        }
+
+        .info-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.13);
+            border-radius: 13px;
+            font-size: 23px;
+            margin-bottom: 20px;
+        }
+
+        .info-card h3 { margin: 0 0 10px; font-size: 19px; }
+
+        .info-card > p {
+            color: #c7d2fe;
+            font-size: 12px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .step {
+            display: flex;
+            gap: 13px;
+            margin-bottom: 22px;
+        }
+
+        .step-number {
+            flex-shrink: 0;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .step-content h4 { margin: 2px 0 5px; font-size: 12px; }
+
+        .step-content p {
+            margin: 0;
+            color: #c7d2fe;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .support-note {
+            margin-top: 25px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 11px;
+            color: #e0e7ff;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px 15px;
+            margin-top: 35px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        @media (max-width: 800px) {
+            .ticket-layout { grid-template-columns: 1fr; }
+            .info-card { order: 2; }
+        }
+
+        @media (max-width: 550px) {
+            .navbar { padding: 16px 5%; }
+            .logo { font-size: 21px; }
+            .nav-links { gap: 13px; }
+            .nav-links a,
+            .logout-button { font-size: 12px; }
+            .page-wrapper { margin: 30px auto; padding: 0 13px; }
+            .page-heading h1 { font-size: 25px; }
+            .form-card, .info-card { padding: 21px; }
+            .form-row { grid-template-columns: 1fr; gap: 0; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">HelpDesk<span>Pro</span></div>
+
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+
+            <form method="POST"
+                  action="{{ url_for('logout') }}"
+                  class="logout-form">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <button type="submit" class="logout-button">
+                    Logout
+                </button>
+            </form>
+        </div>
+    </nav>
+
+    <main class="page-wrapper">
+
+        <div class="page-heading">
+            <h1>Create Support Ticket</h1>
+            <p>Submit your technical issue and let our IT support team help you.</p>
+        </div>
+
+        <div class="ticket-layout">
+
+            <section class="form-card">
+
+                <h2 class="form-title">Ticket Information</h2>
+                <p class="form-subtitle">
+                    Please provide accurate details about your issue.
+                </p>
+
+                {% with messages = get_flashed_messages() %}
+                    {% for message in messages %}
+                        <div class="message">{{ message }}</div>
+                    {% endfor %}
+                {% endwith %}
+
+                <form method="POST" action="{{ url_for('create_ticket') }}">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <div class="form-group">
+                        <label for="title">
+                            Issue Title <span class="required">*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="title"
+                            name="title"
+                            placeholder="Example: Laptop not starting"
+                            maxlength="200"
+                            required
+                        >
+
+                        <span class="form-hint">
+                            Write a short title describing your problem.
+                        </span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">
+                            Issue Description <span class="required">*</span>
+                        </label>
+
+                        <textarea
+                            id="description"
+                            name="description"
+                            placeholder="Explain your technical problem, when it started and any error messages you noticed..."
+                            required
+                        ></textarea>
+
+                        <span class="form-hint">
+                            Include enough information to help the support team understand your issue.
+                        </span>
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="category">
+                                Issue Category <span class="required">*</span>
+                            </label>
+
+                            <select id="category" name="category" required>
+                                <option value="">Select Category</option>
+                                <option value="Hardware">Hardware</option>
+                                <option value="Software">Software</option>
+                                <option value="Network">Network</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="priority">
+                                Priority Level <span class="required">*</span>
+                            </label>
+
+                            <select id="priority" name="priority" required>
+                                <option value="Low">Low</option>
+                                <option value="Medium" selected>Medium</option>
+                                <option value="High">High</option>
+                                <option value="Critical">Critical</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="priority-note">
+                        <strong>Priority guide:</strong>
+                        Choose Critical for urgent issues, High for major problems,
+                        Medium for normal issues and Low for minor requests.
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        Submit Support Ticket →
+                    </button>
+
+                </form>
+
+                <a href="{{ url_for('dashboard') }}" class="back-link">
+                    ← Back to Dashboard
+                </a>
+
+            </section>
+
+            <aside class="info-card">
+
+                <div class="info-icon">🎧</div>
+
+                <h3>How It Works</h3>
+
+                <p>
+                    Our IT support team is here to help you resolve technical
+                    problems quickly and efficiently.
+                </p>
+
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Submit Your Ticket</h4>
+                        <p>Describe your issue and select its category and priority.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Support Team Review</h4>
+                        <p>An IT support agent reviews your request.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Track Progress</h4>
+                        <p>Follow your ticket status and communicate with the agent.</p>
+                    </div>
+                </div>
+
+                <div class="support-note">
+                    💡 <strong>Helpful Tip</strong><br>
+                    Provide clear information about your issue. This helps our
+                    support team identify the problem and resolve it faster.
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <footer>
+        © 2026 HelpDesk Pro. All Rights Reserved.
+    </footer>
+
+</body>
+</html>

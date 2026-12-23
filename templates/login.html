@@ -1,0 +1,619 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% if expected_role == "agent" %}
+            Agent Login | HelpDesk Pro
+        {% else %}
+            Employee Login | HelpDesk Pro
+        {% endif %}
+    </title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 10% 15%, rgba(76, 117, 255, .25), transparent 30%),
+                radial-gradient(circle at 90% 85%, rgba(135, 82, 255, .23), transparent 30%),
+                linear-gradient(135deg, #0b1530, #142858 55%, #1b2860);
+            display: flex;
+            flex-direction: column;
+            color: #17233d;
+        }
+
+        .navbar {
+            height: 78px;
+            padding: 0 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            color: white;
+            font-size: 25px;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: #72a8ff;
+        }
+
+        .home-link {
+            color: #d2ddf4;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .home-link:hover {
+            color: white;
+        }
+
+        .main-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 35px 20px 65px;
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 950px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: white;
+            border-radius: 23px;
+            overflow: hidden;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, .28);
+        }
+
+        .welcome-panel {
+            padding: 55px 42px;
+            color: white;
+            background:
+                radial-gradient(circle at 15% 10%, rgba(255,255,255,.12), transparent 35%),
+                linear-gradient(145deg, #2457c5, #4434a4);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .welcome-icon {
+            width: 75px;
+            height: 75px;
+            border-radius: 20px;
+            background: rgba(255,255,255,.15);
+            border: 1px solid rgba(255,255,255,.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            margin-bottom: 35px;
+        }
+
+        .welcome-panel h2 {
+            font-size: 32px;
+            line-height: 1.3;
+            font-weight: 900;
+            letter-spacing: -1px;
+            margin-bottom: 18px;
+        }
+
+        .welcome-panel p {
+            font-size: 13px;
+            color: #dce7ff;
+            line-height: 1.9;
+            margin-bottom: 32px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 15px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #edf3ff;
+        }
+
+        .feature-check {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .form-panel {
+            padding: 55px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-label {
+            display: inline-block;
+            color: #3978f6;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin-bottom: 13px;
+        }
+
+        .form-panel h1 {
+            color: #15213b;
+            font-size: 29px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #8a95a8;
+            font-size: 12px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .flash-message {
+            background: #fff0f0;
+            color: #b42318;
+            border: 1px solid #ffd4d4;
+            padding: 12px 14px;
+            border-radius: 9px;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #344054;
+            font-size: 12px;
+            font-weight: 800;
+            margin-bottom: 9px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .form-group input {
+            width: 100%;
+            height: 49px;
+            padding: 0 14px;
+            background: #f8faff;
+            border: 1px solid #dfe5ef;
+            border-radius: 9px;
+            outline: none;
+            color: #17233d;
+            font-family: inherit;
+            font-size: 12px;
+            transition: .3s;
+        }
+
+        .form-group input:focus {
+            background: white;
+            border-color: #3978f6;
+            box-shadow: 0 0 0 4px rgba(57,120,246,.1);
+        }
+
+        .form-group input::placeholder {
+            color: #aab3c1;
+        }
+
+        .password-input {
+            padding-right: 65px !important;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #3978f6;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .login-button {
+            width: 100%;
+            height: 51px;
+            margin-top: 7px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #3978f6, #654ce5);
+            color: white;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(57,120,246,.22);
+            transition: .3s;
+        }
+
+        .login-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 13px 25px rgba(57,120,246,.3);
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #8a95a8;
+            font-size: 11px;
+        }
+
+        .register-link a {
+            color: #3978f6;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        .switch-portal {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 11px;
+        }
+
+        .switch-portal a {
+            color: #64748b;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .switch-portal a:hover {
+            color: #3978f6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 18px;
+            color: #9aabc9;
+            font-size: 11px;
+        }
+
+        footer span {
+            color: #8cb7ff;
+        }
+
+        @media (max-width: 750px) {
+            .login-wrapper {
+                max-width: 480px;
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-panel {
+                padding: 35px;
+            }
+
+            .welcome-icon {
+                width: 55px;
+                height: 55px;
+                font-size: 27px;
+                margin-bottom: 20px;
+            }
+
+            .welcome-panel h2 {
+                font-size: 25px;
+            }
+
+            .welcome-panel p {
+                margin-bottom: 15px;
+            }
+
+            .form-panel {
+                padding: 40px 30px;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .navbar {
+                padding: 0 6%;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            .main-container {
+                padding: 20px 13px 40px;
+            }
+
+            .welcome-panel {
+                padding: 28px 25px;
+            }
+
+            .form-panel {
+                padding: 35px 23px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            HelpDesk<span>Pro.</span>
+        </div>
+
+        <a href="{{ url_for('home') }}" class="home-link">
+            ← Back to Home
+        </a>
+
+    </nav>
+
+    <main class="main-container">
+
+        <div class="login-wrapper">
+
+            <div class="welcome-panel">
+
+                {% if expected_role == "agent" %}
+
+                    <div class="welcome-icon">🧑‍🔧</div>
+
+                    <h2>
+                        Welcome Back,<br>
+                        Support Agent!
+                    </h2>
+
+                    <p>
+                        Manage employee support requests, monitor
+                        ticket progress and deliver reliable IT
+                        assistance through your workspace.
+                    </p>
+
+                    <div class="feature">
+                        <span class="feature-check">✓</span>
+                        Manage employee support tickets
+                    </div>
+
+                    <div class="feature">
+                        <span class="feature-check">✓</span>
+                        Update ticket status and priority
+                    </div>
+
+                    <div class="feature">
+                        <span class="feature-check">✓</span>
+                        Communicate with employees
+                    </div>
+
+                {% else %}
+
+                    <div class="welcome-icon">👨‍💻</div>
+
+                    <h2>
+                        Welcome Back,<br>
+                        Employee!
+                    </h2>
+
+                    <p>
+                        Get technical assistance whenever you need it.
+                        Submit support requests, monitor their progress
+                        and stay connected with your IT support team.
+                    </p>
+
+                    <div class="feature">
+                        <span class="feature-check">✓</span>
+                        Create technical support tickets
+                    </div>
+
+                    <div class="feature">
+                        <span class="feature-check">✓</span>
+                        Track your issue progress
+                    </div>
+
+                    <div class="feature">
+                        <span class="feature-check">✓</span>
+                        Communicate with support agents
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+            <div class="form-panel">
+
+                <span class="form-label">
+                    HELPDESK PRO ACCOUNT
+                </span>
+
+                {% if expected_role == "agent" %}
+
+                    <h1>Agent Login</h1>
+
+                    <p class="subtitle">
+                        Sign in to access your support workspace.
+                    </p>
+
+                {% else %}
+
+                    <h1>Employee Login</h1>
+
+                    <p class="subtitle">
+                        Enter your credentials to access your account.
+                    </p>
+
+                {% endif %}
+
+                {% with messages = get_flashed_messages() %}
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="flash-message">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <form method="POST">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <div class="form-group">
+
+                        <label for="username">
+                            Username
+                        </label>
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Enter your username"
+                            autocomplete="username"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                class="password-input"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                id="togglePassword"
+                                aria-label="Show password"
+                                aria-pressed="false"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="login-button">
+                        Sign In →
+                    </button>
+
+                </form>
+
+                <div class="register-link">
+
+                    Don't have an account?
+
+                    <a href="{{ url_for('register') }}">
+                        Create an account
+                    </a>
+
+                </div>
+
+                <div class="switch-portal">
+
+                    {% if expected_role == "agent" %}
+
+                        <a href="{{ url_for('employee_login') }}">
+                            Employee Login →
+                        </a>
+
+                    {% else %}
+
+                        <a href="{{ url_for('agent_login') }}">
+                            Support Agent Login →
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer>
+        © 2026 <span>HelpDesk Pro</span>. All Rights Reserved.
+    </footer>
+
+    <script>
+
+        const passwordInput = document.getElementById("password");
+        const togglePassword = document.getElementById("togglePassword");
+
+        togglePassword.addEventListener("click", function () {
+
+            if (passwordInput.type === "password") {
+
+                passwordInput.type = "text";
+                togglePassword.textContent = "Hide";
+                togglePassword.setAttribute("aria-label", "Hide password");
+                togglePassword.setAttribute("aria-pressed", "true");
+
+            } else {
+
+                passwordInput.type = "password";
+                togglePassword.textContent = "Show";
+                togglePassword.setAttribute("aria-label", "Show password");
+                togglePassword.setAttribute("aria-pressed", "false");
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

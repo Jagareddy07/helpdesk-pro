@@ -1,0 +1,610 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Details | HelpDesk Pro</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f6fb;
+            color: #1e293b;
+        }
+
+        a { text-decoration: none; }
+
+        .navbar {
+            background: #111827;
+            padding: 17px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo { font-size: 23px; font-weight: 800; color: white; }
+        .logo span { color: #60a5fa; }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a,
+        .nav-links .logout-button {
+            color: #cbd5e1;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links .logout-button:hover {
+            color: #60a5fa;
+        }
+
+        .logout-form {
+            display: inline;
+            margin: 0;
+        }
+
+        .nav-links .logout-button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .details-container {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 0 22px;
+        }
+
+        .page-heading { margin-bottom: 25px; }
+        .breadcrumb { color: #64748b; font-size: 12px; margin-bottom: 12px; }
+        .breadcrumb span { color: #2563eb; font-weight: 700; }
+
+        .page-heading h1 {
+            color: #0f172a;
+            font-size: 27px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .page-heading p { color: #64748b; font-size: 13px; line-height: 1.7; }
+
+        .ticket-banner {
+            background: linear-gradient(120deg, #172554, #1d4ed8, #6366f1);
+            color: white;
+            border-radius: 17px;
+            padding: 28px 30px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.15);
+        }
+
+        .ticket-banner small {
+            display: block;
+            color: #bfdbfe;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            margin-bottom: 10px;
+        }
+
+        .ticket-banner h2 { font-size: 22px; margin-bottom: 8px; overflow-wrap: anywhere; }
+        .ticket-banner p { color: #dbeafe; font-size: 12px; }
+
+        .ticket-number {
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 13px 18px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .flash-message {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+            padding: 14px 18px;
+            border-radius: 9px;
+            margin-bottom: 18px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.55fr) minmax(250px, 0.8fr);
+            gap: 22px;
+            align-items: start;
+        }
+
+        .details-card, .side-card, .comments-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.035);
+        }
+
+        .details-card, .side-card { margin-bottom: 20px; }
+
+        .card-heading { color: #0f172a; font-size: 17px; font-weight: 800; margin-bottom: 8px; }
+        .card-subheading { color: #94a3b8; font-size: 12px; line-height: 1.7; margin-bottom: 20px; }
+
+        .detail-item { padding: 16px 0; border-bottom: 1px solid #edf0f5; }
+        .detail-item:last-child { border-bottom: none; }
+
+        .detail-item strong, .side-info strong {
+            display: block;
+            color: #64748b;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .detail-item span { color: #1e293b; font-size: 13px; font-weight: 600; }
+
+        .description {
+            display: block;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            font-weight: 400 !important;
+        }
+
+        .badge { display: inline-block; padding: 7px 12px; border-radius: 20px; font-size: 10px; font-weight: 800; }
+        .priority-high, .priority-critical, .status-open { background: #fee2e2; color: #b91c1c !important; }
+        .priority-medium, .status-progress { background: #fef3c7; color: #92400e !important; }
+        .priority-low, .status-resolved { background: #dcfce7; color: #166534 !important; }
+        .status-closed { background: #e2e8f0; color: #475569 !important; }
+
+        .side-card { padding: 23px; }
+        .side-info { padding: 14px 0; border-bottom: 1px solid #edf0f5; }
+        .side-info:last-child { border-bottom: none; }
+
+        .side-info span {
+            color: #1e293b;
+            font-size: 13px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .person-row { display: flex; align-items: center; gap: 11px; }
+
+        .person-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #dbeafe;
+            color: #1d4ed8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        .person-details { min-width: 0; }
+        .person-details span { display: block; overflow-wrap: anywhere; }
+        .person-details small { display: block; color: #94a3b8; font-size: 10px; margin-top: 4px; }
+
+        .comments-card { margin-top: 2px; }
+
+        .comments-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .comment-count {
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .comment-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #3b82f6;
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 14px;
+        }
+
+        .comment-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .comment-user { color: #1e40af; font-size: 13px; font-weight: 800; }
+
+        .comment-role {
+            background: #e2e8f0;
+            color: #475569;
+            padding: 5px 8px;
+            border-radius: 5px;
+            font-size: 10px;
+            font-weight: 800;
+            margin-left: 5px;
+        }
+
+        .comment-message {
+            color: #334155;
+            font-size: 13px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .comment-date { color: #94a3b8; font-size: 10px; margin-top: 13px; }
+
+        .empty-comments {
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .empty-comments .empty-icon { font-size: 30px; margin-bottom: 10px; }
+        .empty-comments strong { display: block; color: #334155; font-size: 13px; margin-bottom: 7px; }
+        .empty-comments p { color: #94a3b8; font-size: 12px; }
+
+        .comment-form { border-top: 1px solid #e2e8f0; padding-top: 23px; margin-top: 20px; }
+
+        .comment-form label {
+            display: block;
+            color: #334155;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .comment-form textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 13px;
+            line-height: 1.7;
+            resize: vertical;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .comment-form textarea:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .comment-form button {
+            margin-top: 13px;
+            padding: 12px 21px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .comment-form button:hover { background: #1d4ed8; transform: translateY(-2px); }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 22px;
+            padding: 12px 19px;
+            background: #e2e8f0;
+            color: #334155;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .back-button:hover { background: #cbd5e1; }
+
+        footer { text-align: center; padding: 28px 10px; color: #94a3b8; font-size: 11px; line-height: 1.8; }
+
+        @media (max-width: 750px) {
+            .content-grid { grid-template-columns: 1fr; }
+            .details-container { margin-top: 23px; }
+            .ticket-banner { padding: 23px; }
+        }
+
+        @media (max-width: 500px) {
+            .navbar { flex-direction: column; align-items: flex-start; }
+            .nav-links { gap: 15px; }
+            .details-container { padding: 0 13px; }
+            .page-heading h1 { font-size: 23px; }
+            .ticket-banner h2 { font-size: 19px; }
+            .details-card, .side-card, .comments-card { padding: 19px; }
+            .comments-heading { align-items: flex-start; flex-direction: column; }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">HelpDesk<span>Pro</span></div>
+
+    <div class="nav-links">
+        {% if current_user.role == "agent" %}
+            <a href="{{ url_for('agent_dashboard') }}">Dashboard</a>
+        {% else %}
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('my_tickets') }}">My Tickets</a>
+        {% endif %}
+
+        <a href="{{ url_for('profile') }}">My Profile</a>
+
+        <form method="POST" action="{{ url_for('logout') }}" class="logout-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="logout-button">Logout</button>
+        </form>
+    </div>
+</nav>
+
+<main class="details-container">
+
+    <div class="page-heading">
+        <div class="breadcrumb">HelpDesk Pro / <span>Ticket Details</span></div>
+        <h1>Ticket Details</h1>
+        <p>Review the support request and communicate with the support team.</p>
+    </div>
+
+    <section class="ticket-banner">
+        <div>
+            <small>SUPPORT REQUEST #{{ ticket.id }}</small>
+            <h2>{{ ticket.title }}</h2>
+            <p>Ticket information and support conversation</p>
+        </div>
+
+        <div class="ticket-number">🎫 Ticket #{{ ticket.id }}</div>
+    </section>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="flash-message">✓ {{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="content-grid">
+
+        <section class="details-card">
+            <h2 class="card-heading">Ticket Information</h2>
+            <p class="card-subheading">Complete information about the reported technical issue.</p>
+
+            <div class="detail-item">
+                <strong>Ticket ID</strong>
+                <span>#{{ ticket.id }}</span>
+            </div>
+
+            <div class="detail-item">
+                <strong>Ticket Title</strong>
+                <span>{{ ticket.title }}</span>
+            </div>
+
+            <div class="detail-item">
+                <strong>Description</strong>
+                <span class="description">{{ ticket.description }}</span>
+            </div>
+
+            <div class="detail-item">
+                <strong>Category</strong>
+                <span>{{ ticket.category }}</span>
+            </div>
+
+            <div class="detail-item">
+                <strong>Priority</strong>
+                <span class="badge priority-{{ ticket.priority|lower }}">{{ ticket.priority }}</span>
+            </div>
+
+            <div class="detail-item">
+                <strong>Current Status</strong>
+
+                {% if ticket.status == "Open" %}
+                    <span class="badge status-open">Open</span>
+                {% elif ticket.status == "In Progress" %}
+                    <span class="badge status-progress">In Progress</span>
+                {% elif ticket.status == "Resolved" %}
+                    <span class="badge status-resolved">Resolved</span>
+                {% elif ticket.status == "Closed" %}
+                    <span class="badge status-closed">Closed</span>
+                {% else %}
+                    <span class="badge">{{ ticket.status }}</span>
+                {% endif %}
+            </div>
+
+            <div class="detail-item">
+                <strong>Created Date</strong>
+                <span>{{ ticket.created_at.strftime('%d-%m-%Y %I:%M %p') if ticket.created_at else 'Not available' }}</span>
+            </div>
+
+            <div class="detail-item">
+                <strong>Last Updated</strong>
+                <span>{{ ticket.updated_at.strftime('%d-%m-%Y %I:%M %p') if ticket.updated_at else 'Not available' }}</span>
+            </div>
+        </section>
+
+        <aside>
+            <section class="side-card">
+                <h2 class="card-heading">People</h2>
+                <p class="card-subheading">Ticket ownership information.</p>
+
+                <div class="side-info">
+                    <strong>Reported By</strong>
+
+                    <div class="person-row">
+                        <div class="person-avatar">{{ ticket.employee.username[0]|upper }}</div>
+                        <div class="person-details">
+                            <span>{{ ticket.employee.username }}</span>
+                            <small>Employee</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="side-info">
+                    <strong>Assigned Support Agent</strong>
+
+                    {% if ticket.assigned_agent %}
+                        <div class="person-row">
+                            <div class="person-avatar">{{ ticket.assigned_agent.username[0]|upper }}</div>
+                            <div class="person-details">
+                                <span>{{ ticket.assigned_agent.username }}</span>
+                                <small>Support Agent</small>
+                            </div>
+                        </div>
+                    {% else %}
+                        <span>Not Assigned</span>
+                    {% endif %}
+                </div>
+            </section>
+
+            <section class="side-card">
+                <h2 class="card-heading">Ticket Summary</h2>
+                <p class="card-subheading">Quick overview of this request.</p>
+
+                <div class="side-info">
+                    <strong>Ticket Number</strong>
+                    <span>#{{ ticket.id }}</span>
+                </div>
+
+                <div class="side-info">
+                    <strong>Issue Category</strong>
+                    <span>{{ ticket.category }}</span>
+                </div>
+
+                <div class="side-info">
+                    <strong>Current Priority</strong>
+                    <span>{{ ticket.priority }}</span>
+                </div>
+
+                <div class="side-info">
+                    <strong>Current Status</strong>
+                    <span>{{ ticket.status }}</span>
+                </div>
+            </section>
+        </aside>
+    </div>
+
+    <section class="comments-card">
+
+        <div class="comments-heading">
+            <div>
+                <h2 class="card-heading">Discussion & Comments</h2>
+                <p class="card-subheading">Communicate with the employee or support agent.</p>
+            </div>
+
+            <div class="comment-count">{{ comments|length }} Comments</div>
+        </div>
+
+        <h3 class="card-heading" style="font-size:14px; margin-bottom:17px;">
+            Conversation History
+        </h3>
+
+        {% if comments %}
+            {% for comment in comments %}
+                <div class="comment-item">
+                    <div class="comment-top">
+                        <div>
+                            <span class="comment-user">👤 {{ comment.user.username }}</span>
+                            <span class="comment-role">{{ comment.user.role|capitalize }}</span>
+                        </div>
+                    </div>
+
+                    <div class="comment-message">{{ comment.message }}</div>
+
+                    <div class="comment-date">
+                        🕒 {{ comment.created_at.strftime('%d-%m-%Y %I:%M %p') if comment.created_at else 'Date unavailable' }}
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-comments">
+                <div class="empty-icon">💬</div>
+                <strong>No comments yet</strong>
+                <p>Start the conversation by adding the first comment.</p>
+            </div>
+        {% endif %}
+
+        <form method="POST"
+              action="{{ url_for('ticket_details', ticket_id=ticket.id) }}"
+              class="comment-form">
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <label for="message">Add a Comment</label>
+
+            <textarea
+                id="message"
+                name="message"
+                placeholder="Write your message or provide additional information about this issue..."
+                required></textarea>
+
+            <button type="submit">Send Comment →</button>
+        </form>
+
+    </section>
+
+    {% if current_user.role == "agent" %}
+        <a href="{{ url_for('agent_dashboard') }}" class="back-button">
+            ← Back to Agent Dashboard
+        </a>
+    {% else %}
+        <a href="{{ url_for('my_tickets') }}" class="back-button">
+            ← Back to My Tickets
+        </a>
+    {% endif %}
+
+</main>
+
+<footer>
+    © 2026 HelpDesk Pro. All Rights Reserved.
+    <br>
+    IT Support & Ticket Management System
+</footer>
+
+</body>
+</html>
