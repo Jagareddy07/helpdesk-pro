@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | HelpDesk Pro</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .admin-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 25px;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .admin-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            margin-bottom: 25px;
+        }
+
+        .agent-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .agent-table th,
+        .agent-table td {
+            padding: 13px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        .agent-table th {
+            background: #f5f7fb;
+        }
+
+        .status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .action-form {
+            display: inline-block;
+        }
+
+        .action-button {
+            border: none;
+            border-radius: 6px;
+            padding: 8px 13px;
+            color: white;
+            cursor: pointer;
+            margin: 3px;
+        }
+
+        .approve-button {
+            background: #16a34a;
+        }
+
+        .reject-button {
+            background: #dc2626;
+        }
+
+        .flash-message {
+            padding: 12px;
+            margin-bottom: 12px;
+            background: #e0f2fe;
+            color: #075985;
+            border-radius: 6px;
+        }
+
+        .empty-message {
+            color: #777;
+            padding: 15px 0;
+        }
+
+        .logout-button {
+            background: #dc2626;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 10px 16px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 650px) {
+            .agent-table {
+                font-size: 13px;
+            }
+
+            .agent-table th,
+            .agent-table td {
+                padding: 8px;
+            }
+
+            .admin-container {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="admin-container">
+
+    <div class="admin-header">
+        <div>
+            <h1>Admin Dashboard</h1>
+            <p>Manage HelpDesk Pro support agent registrations.</p>
+        </div>
+
+        <form method="POST" action="{{ url_for('logout') }}">
+            <input type="hidden" name="csrf_token"
+                   value="{{ csrf_token() }}">
+            <button type="submit" class="logout-button">Logout</button>
+        </form>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="flash-message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="admin-card">
+        <h2>Pending Agent Requests</h2>
+
+        {% if pending_agents %}
+
+        <table class="agent-table">
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Registered On</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for agent in pending_agents %}
+                <tr>
+                    <td>{{ agent.username }}</td>
+                    <td>{{ agent.email }}</td>
+                    <td>{{ agent.created_at.strftime('%d-%m-%Y') if agent.created_at else 'N/A' }}</td>
+                    <td>
+                        <form class="action-form" method="POST"
+                              action="{{ url_for('approve_agent', agent_id=agent.id) }}">
+                            <input type="hidden" name="csrf_token"
+                                   value="{{ csrf_token() }}">
+                            <button class="action-button approve-button"
+                                    type="submit">
+                                Approve
+                            </button>
+                        </form>
+
+                        <form class="action-form" method="POST"
+                              action="{{ url_for('reject_agent', agent_id=agent.id) }}"
+                              onsubmit="return confirm('Are you sure you want to reject this agent?');">
+                            <input type="hidden" name="csrf_token"
+                                   value="{{ csrf_token() }}">
+                            <button class="action-button reject-button"
+                                    type="submit">
+                                Reject
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% else %}
+            <p class="empty-message">No pending agent registrations.</p>
+        {% endif %}
+    </div>
+
+    <div class="admin-card">
+        <h2>Approved Support Agents</h2>
+
+        {% if approved_agents %}
+
+        <table class="agent-table">
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for agent in approved_agents %}
+                <tr>
+                    <td>{{ agent.username }}</td>
+                    <td>{{ agent.email }}</td>
+                    <td>
+                        <span class="status">Approved</span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% else %}
+            <p class="empty-message">No approved agents yet.</p>
+        {% endif %}
+    </div>
+
+</div>
+
+</body>
+</html>

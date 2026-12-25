@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -77,9 +77,7 @@
 
         .sidebar-bottom { margin-top: auto; }
 
-        .logout-form {
-            margin: 0;
-        }
+        .logout-form { margin: 0; }
 
         .sidebar-bottom .logout-button {
             display: block;
@@ -259,6 +257,38 @@
             color: #64748b;
             font-size: 13px;
             line-height: 1.6;
+        }
+
+        /* NEW: TICKET FILTER BUTTONS */
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 22px 0;
+        }
+
+        .filter-button {
+            display: inline-block;
+            padding: 11px 18px;
+            border-radius: 9px;
+            background: #f1f5f9;
+            color: #475569;
+            border: 1px solid #e2e8f0;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .filter-button:hover {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .filter-button.active {
+            background: #2563eb;
+            color: white;
+            border-color: #2563eb;
         }
 
         .table-wrapper {
@@ -599,12 +629,32 @@
 
             <div class="tickets-header">
 
-                <h2>🎫 All Support Tickets</h2>
+                <h2>🎫 Support Ticket Management</h2>
 
                 <p>
-                    Review, assign and manage employee support requests.
-                    Use the actions to update ticket ownership and status.
+                    Choose a ticket view to manage your support workload.
                 </p>
+
+            </div>
+
+            <!-- TICKET FILTER BUTTONS -->
+
+            <div class="filter-buttons">
+
+                <a href="{{ url_for('agent_dashboard', filter='all') }}"
+                   class="filter-button {% if ticket_filter == 'all' %}active{% endif %}">
+                    📋 All Tickets
+                </a>
+
+                <a href="{{ url_for('agent_dashboard', filter='my') }}"
+                   class="filter-button {% if ticket_filter == 'my' %}active{% endif %}">
+                    👤 My Assigned Tickets
+                </a>
+
+                <a href="{{ url_for('agent_dashboard', filter='unassigned') }}"
+                   class="filter-button {% if ticket_filter == 'unassigned' %}active{% endif %}">
+                    📥 Unassigned Tickets
+                </a>
 
             </div>
 
@@ -714,11 +764,21 @@
                                     View Details
                                 </a>
 
+                                <!-- TICKET ASSIGNMENT -->
+
                                 {% if ticket.assigned_agent_id == current_user.id %}
 
                                     <div>
                                         <span class="assigned-label">
                                             ✓ Assigned to You
+                                        </span>
+                                    </div>
+
+                                {% elif ticket.assigned_agent_id is not none %}
+
+                                    <div>
+                                        <span class="assigned-label">
+                                            Assigned to {{ ticket.assigned_agent.username }}
                                         </span>
                                     </div>
 
@@ -744,6 +804,8 @@
                                     </form>
 
                                 {% endif %}
+
+                                <!-- TICKET STATUS UPDATE -->
 
                                 <form class="action-form"
                                       method="POST"
@@ -798,8 +860,8 @@
                             <td colspan="8">
                                 <div class="empty-state">
                                     <div class="empty-icon">📭</div>
-                                    <strong>No support tickets available.</strong>
-                                    <p>New employee requests will appear here.</p>
+                                    <strong>No support tickets available in this view.</strong>
+                                    <p>Try another ticket filter to see more requests.</p>
                                 </div>
                             </td>
                         </tr>
@@ -826,4 +888,3 @@
 
 </body>
 </html>
-```

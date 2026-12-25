@@ -8,6 +8,8 @@
     <title>
         {% if expected_role == "agent" %}
             Agent Login | HelpDesk Pro
+        {% elif expected_role == "admin" %}
+            Admin Login | HelpDesk Pro
         {% else %}
             Employee Login | HelpDesk Pro
         {% endif %}
@@ -60,7 +62,6 @@
             font-size: 13px;
             font-weight: 700;
             text-decoration: none;
-            transition: .3s;
         }
 
         .home-link:hover {
@@ -271,6 +272,7 @@
             margin-top: 25px;
             color: #8a95a8;
             font-size: 11px;
+            line-height: 1.8;
         }
 
         .register-link a {
@@ -281,6 +283,11 @@
 
         .register-link a:hover {
             text-decoration: underline;
+        }
+
+        .agent-notice {
+            color: #3978f6;
+            font-weight: 800;
         }
 
         .switch-portal {
@@ -374,7 +381,6 @@
 <body>
 
     <nav class="navbar">
-
         <div class="logo">
             HelpDesk<span>Pro.</span>
         </div>
@@ -382,7 +388,6 @@
         <a href="{{ url_for('home') }}" class="home-link">
             ← Back to Home
         </a>
-
     </nav>
 
     <main class="main-container">
@@ -395,10 +400,7 @@
 
                     <div class="welcome-icon">🧑‍🔧</div>
 
-                    <h2>
-                        Welcome Back,<br>
-                        Support Agent!
-                    </h2>
+                    <h2>Welcome Back,<br>Support Agent!</h2>
 
                     <p>
                         Manage employee support requests, monitor
@@ -421,14 +423,38 @@
                         Communicate with employees
                     </div>
 
+                {% elif expected_role == "admin" %}
+
+                    <div class="welcome-icon">🛡️</div>
+
+                    <h2>Welcome Back,<br>Administrator!</h2>
+
+                    <p>
+                        Manage your HelpDesk Pro platform, review
+                        support agent registrations and control
+                        access to the support system.
+                    </p>
+
+                    <div class="feature">
+                        <span class="feature-check">✓</span>
+                        Approve or reject agent registrations
+                    </div>
+
+                    <div class="feature">
+                        <span class="feature-check">✓</span>
+                        Manage platform access
+                    </div>
+
+                    <div class="feature">
+                        <span class="feature-check">✓</span>
+                        Monitor support team accounts
+                    </div>
+
                 {% else %}
 
                     <div class="welcome-icon">👨‍💻</div>
 
-                    <h2>
-                        Welcome Back,<br>
-                        Employee!
-                    </h2>
+                    <h2>Welcome Back,<br>Employee!</h2>
 
                     <p>
                         Get technical assistance whenever you need it.
@@ -469,6 +495,14 @@
                         Sign in to access your support workspace.
                     </p>
 
+                {% elif expected_role == "admin" %}
+
+                    <h1>Admin Login</h1>
+
+                    <p class="subtitle">
+                        Sign in to manage the HelpDesk Pro platform.
+                    </p>
+
                 {% else %}
 
                     <h1>Employee Login</h1>
@@ -497,9 +531,7 @@
 
                     <div class="form-group">
 
-                        <label for="username">
-                            Username
-                        </label>
+                        <label for="username">Username</label>
 
                         <input
                             type="text"
@@ -514,9 +546,7 @@
 
                     <div class="form-group">
 
-                        <label for="password">
-                            Password
-                        </label>
+                        <label for="password">Password</label>
 
                         <div class="input-wrapper">
 
@@ -550,19 +580,35 @@
 
                 </form>
 
-                <div class="register-link">
+                {% if expected_role == "employee" or expected_role is none %}
 
-                    Don't have an account?
+                    <div class="register-link">
+                        Don't have an account?
+                        <a href="{{ url_for('register') }}">
+                            Create an account
+                        </a>
+                    </div>
 
-                    <a href="{{ url_for('register') }}">
-                        Create an account
-                    </a>
+                {% elif expected_role == "agent" %}
 
-                </div>
+                    <div class="register-link">
+                        Need a support agent account?
+                        <a href="{{ url_for('agent_register') }}">
+                            Register as an agent
+                        </a>
+                    </div>
+
+                {% endif %}
 
                 <div class="switch-portal">
 
                     {% if expected_role == "agent" %}
+
+                        <a href="{{ url_for('employee_login') }}">
+                            Employee Login →
+                        </a>
+
+                    {% elif expected_role == "admin" %}
 
                         <a href="{{ url_for('employee_login') }}">
                             Employee Login →
@@ -589,7 +635,6 @@
     </footer>
 
     <script>
-
         const passwordInput = document.getElementById("password");
         const togglePassword = document.getElementById("togglePassword");
 
@@ -612,7 +657,6 @@
             }
 
         });
-
     </script>
 
 </body>

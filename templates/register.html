@@ -36,8 +36,7 @@
             font-weight: bold;
         }
 
-        .register-container input,
-        .register-container select {
+        .register-container input {
             width: 100%;
             padding: 12px;
             border: 1px solid #cbd5e1;
@@ -77,12 +76,6 @@
             text-decoration: none;
             font-weight: bold;
         }
-
-        .role-note {
-            font-size: 13px;
-            color: #64748b;
-            line-height: 1.5;
-        }
     </style>
 </head>
 
@@ -92,7 +85,7 @@
 
         <h1>Create Your Account</h1>
 
-        <p>Register to access HelpDesk Pro services.</p>
+        <p>Register as an employee to access HelpDesk Pro.</p>
 
         {% with messages = get_flashed_messages() %}
             {% for message in messages %}
@@ -119,17 +112,6 @@
                    placeholder="Enter email address"
                    maxlength="150"
                    required>
-
-            <label>Select Account Type</label>
-            <select name="role" required>
-                <option value="employee">Employee</option>
-                <option value="agent">Support Agent</option>
-            </select>
-
-            <p class="role-note">
-                Select the account type you need. Agent registration
-                is currently enabled for development and testing only.
-            </p>
 
             <label>Password</label>
             <input type="password"

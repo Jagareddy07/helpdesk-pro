@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -289,16 +289,16 @@
         }
 
         .login-container {
-            max-width: 940px;
+            max-width: 1100px;
             margin: auto;
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 28px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
             text-align: left;
         }
 
         .login-card {
-            padding: 38px;
+            padding: 32px;
             border-radius: 18px;
             background: #ffffff;
             border: 1px solid #e5eaf3;
@@ -322,6 +322,10 @@
             background: linear-gradient(90deg, #8157ed, #b17afc);
         }
 
+        .admin-card::before {
+            background: linear-gradient(90deg, #0f9f86, #42c9a7);
+        }
+
         .login-card:hover {
             transform: translateY(-9px);
             box-shadow: 0 22px 50px rgba(28, 48, 85, .12);
@@ -338,17 +342,13 @@
             margin-bottom: 25px;
         }
 
-        .employee-icon {
-            background: #e7f0ff;
-        }
-
-        .agent-icon {
-            background: #f0eaff;
-        }
+        .employee-icon { background: #e7f0ff; }
+        .agent-icon { background: #f0eaff; }
+        .admin-icon { background: #dcf8ef; }
 
         .login-card h3 {
             color: #17233d;
-            font-size: 21px;
+            font-size: 20px;
             margin-bottom: 13px;
         }
 
@@ -357,7 +357,7 @@
             font-size: 13px;
             line-height: 1.9;
             margin-bottom: 28px;
-            min-height: 50px;
+            min-height: 75px;
         }
 
         .login-button {
@@ -377,6 +377,10 @@
 
         .agent-button {
             background: linear-gradient(135deg, #8056ed, #6540d6);
+        }
+
+        .admin-button {
+            background: linear-gradient(135deg, #0f9f86, #087b68);
         }
 
         .login-button:hover {
@@ -504,11 +508,13 @@
                 padding: 80px 7%;
             }
 
-            .hero-card {
-                max-width: 600px;
-            }
+            .hero-card { max-width: 600px; }
 
             .service-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .login-container {
                 grid-template-columns: repeat(2, 1fr);
             }
         }
@@ -681,6 +687,8 @@
 
         <div class="login-container">
 
+            <!-- EMPLOYEE PORTAL -->
+
             <div class="login-card">
 
                 <div class="login-icon employee-icon">👨‍💻</div>
@@ -699,6 +707,8 @@
 
             </div>
 
+            <!-- AGENT PORTAL -->
+
             <div class="login-card agent-card">
 
                 <div class="login-icon agent-icon">🧑‍🔧</div>
@@ -713,6 +723,26 @@
                 <a href="{{ url_for('agent_login') }}"
                    class="login-button agent-button">
                     Agent Login →
+                </a>
+
+            </div>
+
+            <!-- ADMIN PORTAL -->
+
+            <div class="login-card admin-card">
+
+                <div class="login-icon admin-icon">🛡️</div>
+
+                <h3>Administrator Portal</h3>
+
+                <p>
+                    Manage support agents, approve registration requests
+                    and oversee the HelpDesk Pro support system.
+                </p>
+
+                <a href="{{ url_for('admin_login') }}"
+                   class="login-button admin-button">
+                    Admin Login →
                 </a>
 
             </div>
@@ -806,3 +836,4 @@
 
 </body>
 </html>
+```
