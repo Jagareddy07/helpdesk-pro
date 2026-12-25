@@ -106,6 +106,10 @@ def role_required(role):
 def create_admin():
     """Create an administrator account from the terminal."""
 
+    # Create database tables before creating the administrator.
+    with app.app_context():
+        db.create_all()
+
     click.echo("Create a HelpDesk Pro administrator account")
 
     username = click.prompt("Username").strip()
@@ -591,27 +595,22 @@ def agent_dashboard():
     ticket_filter = request.args.get("filter", "all")
 
     if ticket_filter == "all":
-
         tickets = Ticket.query.order_by(
             Ticket.created_at.desc()
         ).all()
 
     elif ticket_filter == "my":
-
         tickets = Ticket.query.filter_by(
             assigned_agent_id=current_user.id
         ).order_by(Ticket.created_at.desc()).all()
 
     elif ticket_filter == "unassigned":
-
         tickets = Ticket.query.filter_by(
             assigned_agent_id=None
         ).order_by(Ticket.created_at.desc()).all()
 
     else:
-
         ticket_filter = "all"
-
         tickets = Ticket.query.order_by(
             Ticket.created_at.desc()
         ).all()
@@ -664,7 +663,6 @@ def update_ticket(ticket_id):
     if action == "assign":
 
         if ticket.assigned_agent_id is None:
-
             ticket.assigned_agent_id = current_user.id
 
             try:
@@ -676,11 +674,9 @@ def update_ticket(ticket_id):
                 flash("Ticket assignment failed. Please try again.")
 
         elif ticket.assigned_agent_id == current_user.id:
-
             flash("This ticket is already assigned to you.")
 
         else:
-
             assigned_agent = db.session.get(
                 User, ticket.assigned_agent_id
             )
@@ -722,7 +718,6 @@ def update_ticket(ticket_id):
             flash("Ticket update failed. Please try again.")
 
     else:
-
         flash("Invalid action.")
 
     return redirect(url_for("agent_dashboard"))
