@@ -1,6 +1,28 @@
+
+
 # HelpDesk Pro – IT Helpdesk & Ticket Management System
 
 A web-based IT Helpdesk and Ticket Management System built using Python Flask. It helps employees raise technical support requests and allows support agents to manage, assign, track, and resolve tickets through a centralized platform. Administrators can manage the support system and approve agent registration requests.
+
+## Application Screenshots
+
+### Home Page
+![HelpDesk Pro Home Page](screenshots/home.webp)
+
+### Employee Login
+![Employee Login](screenshots/employee-login.webp)
+
+### Agent Login
+![Agent Login](screenshots/agent-login.webp)
+
+### Employee Dashboard
+![Employee Dashboard](screenshots/employee-dashboard.webp)
+
+### Create Support Ticket
+![Create Support Ticket](screenshots/create-ticket.webp)
+
+### Agent Dashboard
+![Agent Dashboard](screenshots/agent-dashboard.webp)
 
 ## Features
 
@@ -58,6 +80,14 @@ it-helpdesk/
 ├── requirements.txt
 ├── .env
 ├── .gitignore
+│
+├── screenshots/
+│   ├── home.webp
+│   ├── employee-login.webp
+│   ├── agent-login.webp
+│   ├── employee-dashboard.webp
+│   ├── create-ticket.webp
+│   └── agent-dashboard.webp
 │
 ├── static/
 │   └── css/
@@ -180,3 +210,4 @@ The application has been manually tested for:
 **Jaga Reddy**
 
 GitHub: https://github.com/Jagareddy07
+
